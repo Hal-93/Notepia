@@ -25,12 +25,12 @@ export default function NoteSection() {
           <ReactMarkdown
             remarkPlugins={[remarkGfm, remarkBreaks]}
             components={{
-              h1: ({ node, ...props }) => <h1 {...props} className="text-3xl font-bold mb-4" />,
-              h2: ({ node, ...props }) => <h2 {...props} className="text-2xl font-semibold mb-3" />,
-              p: ({ node, ...props }) => <p {...props} className="mb-4 whitespace-pre-wrap" />,
-              ul: ({ node, ...props }) => <ul {...props} className="list-disc list-inside ml-4 mb-4" />,
-              ol: ({ node, ...props }) => <ol {...props} className="list-decimal list-inside ml-4 mb-4" />,
-              a: ({ node, ...props }) => <a {...props} className="text-blue-400 hover:underline" />,
+              h1: ({ children, ...props }) => <h1 {...props} className="text-3xl font-bold mb-4">{children}</h1>,
+              h2: ({ children, ...props }) => <h2 {...props} className="text-2xl font-semibold mb-3">{children}</h2>,
+              p: ({ children, ...props }) => <p {...props} className="mb-4 whitespace-pre-wrap">{children}</p>,
+              ul: ({ children, ...props }) => <ul {...props} className="list-disc list-inside ml-4 mb-4">{children}</ul>,
+              ol: ({ children, ...props }) => <ol {...props} className="list-decimal list-inside ml-4 mb-4">{children}</ol>,
+              a: ({ children, ...props }) => <a {...props} className="text-blue-400 hover:underline">{children}</a>,
             }}
           >
             {readmeContent}

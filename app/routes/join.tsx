@@ -2,15 +2,16 @@ import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
   MetaFunction,
-} from "@remix-run/node";
-import { json, redirect } from "@remix-run/node";
+} from "react-router";
 import {
+  data,
+  redirect,
   Form,
   Link,
   useActionData,
   useLoaderData,
   useSearchParams,
-} from "@remix-run/react";
+} from "react-router";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -31,7 +32,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const userId = await getUserId(request);
   if (userId) return redirect("/");
   const CF_TURNSTILE_SITE_KEY = process.env.CF_TURNSTILE_SITE_KEY;
-  return json({
+  return data({
     CF_TURNSTILE_SITE_KEY,
   });
 };
@@ -58,7 +59,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   });
   const outcome = await result.json();
   if (!outcome.success) {
-    return json(
+    return data(
       {
         errors: {
           uuid: null,
@@ -71,7 +72,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 
   if (!validateEmail(email)) {
-    return json(
+    return data(
       {
         errors: { uuid: null, email: "Invalid email address", password: null },
       },
@@ -80,7 +81,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 
   if (typeof uuid !== "string" || !uuid) {
-    return json(
+    return data(
       {
         errors: {
           uuid: "ユーザー名を入力してください",
@@ -94,7 +95,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   const uuidRegex = /^[A-Za-z0-9_-]+$/;
   if (!uuidRegex.test(uuid)) {
-    return json(
+    return data(
       {
         errors: {
           uuid: "ユーザー名には英数字および「-」「 _ 」のみ使用できます",
@@ -107,7 +108,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 
   if (uuid.length < 4 || uuid.length > 10) {
-    return json(
+    return data(
       {
         errors: {
           uuid: "ユーザー名は4文字以上10文字以内である必要があります",
@@ -121,7 +122,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   const lowerUuid = uuid.toLowerCase();
   if (lowerUuid.includes("notepia") || lowerUuid.includes("official")) {
-    return json(
+    return data(
       {
         errors: {
           uuid: "そのユーザー名は使用できません",
@@ -135,7 +136,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   const existingUuid = await getUserByUuid(uuid);
   if (existingUuid) {
-    return json(
+    return data(
       {
         errors: {
           uuid: "ユーザー名がすでに使われています",
@@ -148,7 +149,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
 
   if (typeof password !== "string" || password.length < 8) {
-    return json(
+    return data(
       {
         errors: {
           uuid: null,
@@ -160,7 +161,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     );
   }
   if (typeof confirm !== "string" || password !== confirm) {
-    return json(
+    return data(
       {
         errors: {
           uuid: null,
@@ -174,7 +175,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   const existingUser = await getUserByEmail(email);
   if (existingUser) {
-    return json(
+    return data(
       {
         errors: {
           uuid: null,

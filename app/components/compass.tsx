@@ -50,7 +50,8 @@ export default function Compass({ map }: CompassProps) {
   };
 
   return (
-    <div
+    <button
+      type="button"
       className={`fixed mt-[132px] md:mt-[76px] right-4 z-[30] w-[48px] h-[48px] rounded-[16px] bg-black flex items-center justify-center cursor-pointer transition-opacity duration-500 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}
@@ -63,6 +64,6 @@ export default function Compass({ map }: CompassProps) {
         className="w-8 h-8 transition-transform duration-200"
         style={{ transform: `rotate(${-bearing}deg)` }}
       />
-    </div>
+    </button>
   );
 }

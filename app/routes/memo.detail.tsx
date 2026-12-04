@@ -1,5 +1,4 @@
-import type { ActionFunction } from "@remix-run/node";
-import { json } from "@remix-run/node";
+import type { ActionFunction } from "react-router";
 import { completeMemo, deleteMemo, uncompleteMemo } from "~/models/memo.server"; // サーバー専用OK
 
 export const action: ActionFunction = async ({ request }) => {
@@ -14,22 +13,22 @@ export const action: ActionFunction = async ({ request }) => {
   if (intent === "complete") {
     await completeMemo(memoId);
     await new Promise((resolve) => setTimeout(resolve, 300));
-    return json({ success: true, completed: true });
+    return Response.json({ success: true, completed: true });
   }
 
   if (intent === "uncomplete") {
     await uncompleteMemo(memoId);
     await new Promise((resolve) => setTimeout(resolve, 300));
-    return json({ success: true, uncompleted: true });
+    return Response.json({ success: true, uncompleted: true });
   }
 
   if (intent === "delete") {
     await deleteMemo(memoId);
     await new Promise((resolve) => setTimeout(resolve, 300));
-    return json({ success: true, deletedMemoId: memoId });
+    return Response.json({ success: true, deletedMemoId: memoId });
   }
 
-  return json({});
+  return Response.json({});
 };
 
 export default function DetailActionRoute() {

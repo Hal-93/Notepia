@@ -233,17 +233,15 @@ export async function getGroupsAndMemberShips(userId: string) {
   });
 }
 
-const groupWithMembershipsAndUsers = Prisma.validator<Prisma.GroupDefaultArgs>()({
+export type GroupWithMembershipsAndUsers = Prisma.GroupGetPayload<{
   include: {
     memberships: {
       include: {
-        user: true,
-      },
-    },
-  },
-});
-
-export type GroupWithMembershipsAndUsers = Prisma.GroupGetPayload<typeof groupWithMembershipsAndUsers>;
+        user: true;
+      };
+    };
+  };
+}>;
 
 // ユーザーが参加しているグループの個数を返す関数
 export async function getUserGroupCount(userId: string): Promise<number> {

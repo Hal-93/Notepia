@@ -1,5 +1,4 @@
-import type { LoaderFunction, ActionFunction } from "@remix-run/node";
-import { json } from "@remix-run/node";
+import type { LoaderFunction, ActionFunction } from "react-router";
 import { getUserId, requireUserId } from "~/session.server";
 import {
   getUserTheme,
@@ -15,24 +14,24 @@ import {
 export const loader: LoaderFunction = async ({ request }) => {
   const userId = await getUserId(request);
   if (!userId) {
-    return json({ error: "Unauthorized" }, { status: 401 });
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
   const theme = await getUserTheme(userId);
   const bar = await getUserBar(userId);
   const tutorial = await getUserTutorial(userId);
   const map = await getUserMap(userId);
-  return json({ theme, bar, tutorial, map });
+  return Response.json({ theme, bar, tutorial, map });
 };
 
 export const action: ActionFunction = async ({ request }) => {
   const userId = await requireUserId(request);
-  let body: Record<string, any> = {};
+  let body: Record<string, unknown> = {};
   const contentType = request.headers.get("content-type") || "";
   if (contentType.includes("application/json")) {
     body = await request.json();
   } else {
     const formData = await request.formData();
-    body = Object.fromEntries(formData) as Record<string, any>;
+    body = Object.fromEntries(formData) as Record<string, unknown>;
   }
   const { theme, bar, tutorial, map } = body as {
     theme?: string;
@@ -59,7 +58,7 @@ export const action: ActionFunction = async ({ request }) => {
     responseData.map = map;
   }
 
-  return json(responseData);
+  return Response.json(responseData);
 };
 
 export type UserSettingsResponse = {

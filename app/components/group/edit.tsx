@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { useFetcher } from "@remix-run/react";
+import { useFetcher } from "react-router";
+import type { User } from "@prisma/client";
 import Avatar from "boring-avatars";
 import UserSearch from "../usersearch";
 
@@ -8,16 +9,6 @@ type GroupEditProps = {
   currentName: string;
   currentUserId: string;
   onClose: () => void;
-};
-
-type User = {
-  id: string;
-  name: string;
-  email: string;
-  uuid: string;
-  createdAt: Date;
-  updatedAt: Date;
-  avatar: string | null;
 };
 
 export default function GroupEditModal({

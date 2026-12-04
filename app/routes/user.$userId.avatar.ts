@@ -1,4 +1,4 @@
-import { LoaderFunction } from "@remix-run/node";
+import { LoaderFunction } from "react-router";
 import { getFile } from "~/utils/minio.server";
 import sharp from "sharp";
 
@@ -23,7 +23,7 @@ export const loader: LoaderFunction = async ({ params, request }) => {
         "Content-Type": "image/webp",
       },
     });
-  } catch (error) {
+  } catch {
     return new Response("404 Not Found", { status: 404 });
   }
 };

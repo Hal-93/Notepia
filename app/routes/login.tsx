@@ -2,15 +2,16 @@ import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
   MetaFunction,
-} from "@remix-run/node";
-import { json, redirect } from "@remix-run/node";
+} from "react-router";
 import {
+  data,
+  redirect,
   Form,
   Link,
   useActionData,
   useLoaderData,
   useSearchParams,
-} from "@remix-run/react";
+} from "react-router";
 import { useEffect, useRef, useState } from "react";
 
 import { verifyLogin } from "~/models/user.server";
@@ -21,13 +22,13 @@ import { Input } from "~/components/ui/input";
 import { Button } from "~/components/ui/button";
 import { Label } from "~/components/ui/label";
 import { Checkbox } from "~/components/ui/checkbox";
-import { Turnstile } from "@marsidev/react-turnstile";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const userId = await getUserId(request);
   if (userId) return redirect("/");
   const CF_TURNSTILE_SITE_KEY = process.env.CF_TURNSTILE_SITE_KEY;
-  return json({ CF_TURNSTILE_SITE_KEY });
+  return data({ CF_TURNSTILE_SITE_KEY });
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -52,18 +53,18 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   });
   const outcome = await result.json();
   if (!outcome.success) {
-    return json({ errors: { email: null, password: null } }, { status: 400 });
+    return data({ errors: { email: null, password: null } }, { status: 400 });
   }
 
   if (!validateEmail(email)) {
-    return json(
+    return data(
       { errors: { email: "メールアドレスまたはパスワードが違います", password: null } },
       { status: 400 }
     );
   }
 
   if (typeof password !== "string" || password.length < 8) {
-    return json(
+    return data(
       {
         errors: {
           email: null,
@@ -76,7 +77,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   const user = await verifyLogin(email, password);
   if (!user) {
-    return json(
+    return data(
       { errors: { email: "メールアドレスまたはパスワードが違います", password: null } },
       { status: 400 }
     );
@@ -103,7 +104,7 @@ export default function LoginPage() {
   const [isVerify, setIsVerify] = useState(false);
   const [token, setToken] = useState<string>("");
 
-  const turnstileRef = useRef<any>(null);
+  const turnstileRef = useRef<TurnstileInstance | undefined>(undefined);
 
   const handleSuccess = (token: string) => {
     setToken(token);

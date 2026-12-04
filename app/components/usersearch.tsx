@@ -12,7 +12,6 @@ export default function UserSearch({ onUserAdd, currentUserId, selectedUsers }: 
   const [query, setQuery] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [results, setResults] = useState<User[]>([]);
-  const [loading, setLoading] = useState(false);
   const [friendIds, setFriendIds] = useState<string[]>([]);
 
   useEffect(() => {
@@ -27,7 +26,6 @@ export default function UserSearch({ onUserAdd, currentUserId, selectedUsers }: 
     const controller = new AbortController();
 
     if (query.length > 0 && friendIds.length > 0) {
-      setLoading(true);
       fetch(`/api/search-user?uuid=${encodeURIComponent(query)}`, {
         signal: controller.signal,
       })
@@ -40,13 +38,11 @@ export default function UserSearch({ onUserAdd, currentUserId, selectedUsers }: 
               friendIds.includes(u.id)
           );
           setResults(filtered.slice(0, 5));
-          setLoading(false);
         })
         .catch((err) => {
           if (err.name !== "AbortError") {
             console.error(err);
           }
-          setLoading(false);
         });
     } else {
       setResults([]);

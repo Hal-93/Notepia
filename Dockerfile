@@ -1,12 +1,12 @@
 # syntax = docker/dockerfile:1
 
 # Adjust NODE_VERSION as desired
-ARG NODE_VERSION=23.10.0
+ARG NODE_VERSION=24.16.0
 FROM node:${NODE_VERSION}-slim AS base
 
-LABEL fly_launch_runtime="Remix/Prisma"
+LABEL fly_launch_runtime="React Router/Prisma"
 
-# Remix/Prisma app lives here
+# React Router/Prisma app lives here
 WORKDIR /app
 
 # Set production environment
@@ -25,7 +25,8 @@ COPY package-lock.json package.json ./
 RUN npm ci --include=dev
 
 # Generate Prisma Client
-COPY prisma .
+COPY prisma.config.ts ./
+COPY prisma ./prisma
 RUN npx prisma generate
 
 # Copy application code

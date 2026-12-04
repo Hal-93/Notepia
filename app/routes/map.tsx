@@ -1,6 +1,5 @@
-import type { LoaderFunction, ActionFunction } from "@remix-run/node";
-import { json, redirect } from "@remix-run/node";
-import { useLoaderData, useFetcher } from "@remix-run/react";
+import type { LoaderFunction, ActionFunction } from "react-router";
+import { data, redirect, useLoaderData, useFetcher, useRevalidator } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   getUsersByGroup,
@@ -11,7 +10,6 @@ import {
   GroupWithMembershipsAndUsers,
 } from "~/models/group.server";
 import { getUserTutorial, getUserMap } from "~/models/user.server";
-import { useRevalidator } from "@remix-run/react";
 import mapboxgl, { Marker } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import MapboxLanguage from "@mapbox/mapbox-gl-language";
@@ -32,7 +30,6 @@ import Avatar from "boring-avatars";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import UserProfile from "~/components/group/userprofile";
 import MemoList from "~/components/memo/memolist";
-import toastr from "toastr";
 import TutorialCarousel from "~/components/memo/tutorial";
 import "toastr/build/toastr.css";
 import { useAtom } from "jotai/react";
@@ -113,7 +110,7 @@ export const loader: LoaderFunction = async ({ request }) => {
   const mapboxToken = process.env.MAPBOX_TOKEN;
   if (!mapboxToken) throw new Response("サーバー設定エラー", { status: 500 });
 
-  return json<LoaderData>({
+  return data<LoaderData>({
     vapidPublicKey: process.env.VAPID_PUBLIC_KEY!,
     mapboxToken,
     memos,
@@ -160,7 +157,7 @@ export const action: ActionFunction = async ({ request }) => {
     groupId,
   });
 
-  return json({ memo });
+  return data({ memo });
 };
 
 export default function MapPage() {
@@ -224,9 +221,9 @@ export default function MapPage() {
 
   const [showGroupDetailModal, setShowGroupDetailModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
-  const [selectedProfileUser, setSelectedProfileUser] = useState<User | null>(
-    null
-  );
+  const [selectedProfileUser, setSelectedProfileUser] = useState<
+    (User & { role: Role }) | null
+  >(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const profileModalRef = useRef<HTMLDivElement>(null);
 
@@ -513,9 +510,11 @@ export default function MapPage() {
     }
 
     // Only allow non-VIEWERs to create memos by double-clicking
-    const handleDblClick = (e: mapboxgl.MapMouseEvent & mapboxgl.EventData) => {
+    const handleDblClick = (e: mapboxgl.MapMouseEvent) => {
       if (currentUserRole === "VIEWER") {
-        toastr.warning("メモの作成権限がありません");
+        void import("toastr").then(({ default: toastr }) => {
+          toastr.warning("メモの作成権限がありません");
+        });
         return;
       }
       const coordinates = e.lngLat;
@@ -831,23 +830,19 @@ export default function MapPage() {
 
       {showProfileModal && selectedProfileUser && (
         <div
-          role="dialog"
-          aria-modal="true"
-          tabIndex={0}
+          role="presentation"
           className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-black/60 pointer-events-auto"
           onMouseDown={(e) => e.stopPropagation()}
-          onClick={() => setShowProfileModal(false)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
               setShowProfileModal(false);
             }
           }}
         >
           <div
             ref={profileModalRef}
-            onClick={(e) => e.stopPropagation()}
-            onMouseDown={(e) => e.stopPropagation()}
-            onTouchStart={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
             className="bg-gray-900 relative w-full max-w-md bg-black rounded-lg shadow-lg p-4 text-white overflow-hidden"
           >
             <button
@@ -862,8 +857,8 @@ export default function MapPage() {
               avatarUrl={selectedProfileUser.avatar}
               uuid={selectedProfileUser.uuid}
               role={selectedProfileUser.role}
-              actorRole={currentUserRole}
-              groupId={groupId}
+              actorRole={currentUserRole ?? undefined}
+              groupId={groupId ?? ""}
               actorId={userId}
               userId={selectedProfileUser.id}
               onRoleChange={async (newRole) => {
