@@ -4,7 +4,7 @@ import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import Avatar from "boring-avatars";
 import { Button } from "../ui/button";
 import { getPushEndpoint, handleSubscribe } from "~/utils/pushNotification";
-import { Form } from "@remix-run/react";
+import { Form } from "react-router";
 import Setting from "./Setting";
 import ProfileSection from "./ProfileSection";
 import NoteSection from "./note";
@@ -37,7 +37,13 @@ export default function ActionBar({
       throw new Error("Failed to check subscription status");
     }
     const data = await response.json();
-    const usersArray = data.users.map((user) => ({
+    const usersArray = data.users.map(
+      (user: {
+        username: string;
+        uuid: string;
+        avatar: string | null;
+        status: string;
+      }) => ({
       username: user.username,
       uuid: user.uuid,
       avatar: user.avatar,

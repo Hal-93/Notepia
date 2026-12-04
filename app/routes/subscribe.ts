@@ -1,4 +1,4 @@
-import { ActionFunctionArgs, json } from "@remix-run/node";
+import type { ActionFunctionArgs } from "react-router";
 import { getUserId } from "~/session.server";
 import {
   addSubscription,
@@ -18,10 +18,10 @@ export async function action({ request }: ActionFunctionArgs) {
   if (isSubscribed) {
     try {
       await removeSubscription(endpoint);
-      return json({ success: true, method: "remove" });
+      return Response.json({ success: true, method: "remove" });
     } catch (error) {
       console.error("Subscription 削除エラー:", error);
-      return json(
+      return Response.json(
         {
           success: false,
           error: error instanceof Error ? error.message : String(error),
@@ -32,10 +32,10 @@ export async function action({ request }: ActionFunctionArgs) {
   } else {
     try {
       await addSubscription(endpoint, p256dh, auth, userId);
-      return json({ success: true, method: "add" });
+      return Response.json({ success: true, method: "add" });
     } catch (error) {
       console.error("Subscription 保存エラー:", error);
-      return json(
+      return Response.json(
         {
           success: false,
           error: error instanceof Error ? error.message : String(error),

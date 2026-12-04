@@ -44,7 +44,8 @@ const Bar = ({
       throw new Error("Failed to check subscription status");
     }
     const data = await response.json();
-    const usersArray = data.users.map((user) => ({
+    const usersArray = data.users.map(
+      (user: { username: string; uuid: string; avatar: string | null }) => ({
       username: user.username,
       uuid: user.uuid,
       avatar: user.avatar,

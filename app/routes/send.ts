@@ -1,13 +1,13 @@
-import webPush from "web-push";
+import * as webPush from "web-push";
 import { getSubscriptions } from "~/models/subscription.server";
 
-webPush.setVapidDetails(
-  "mailto:contact@cyberhub.jp",
-  process.env.VAPID_PUBLIC_KEY!,
-  process.env.VAPID_PRIVATE_KEY!
-);
-
 export async function action() {
+  webPush.setVapidDetails(
+    "mailto:contact@cyberhub.jp",
+    process.env.VAPID_PUBLIC_KEY!,
+    process.env.VAPID_PRIVATE_KEY!
+  );
+
   const subscriptions = await getSubscriptions();
 
   const payload = JSON.stringify({

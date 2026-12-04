@@ -1,8 +1,7 @@
-import { Link } from "@remix-run/react";
+import { Link } from "react-router";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import type { MetaFunction } from "@remix-run/node";
-import { Button } from "react-day-picker";
+import type { MetaFunction } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 

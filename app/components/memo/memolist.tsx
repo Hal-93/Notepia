@@ -8,7 +8,7 @@ import {
   TabsTrigger,
   TabsContent,
 } from "~/components/ui/tabs";
-import { useFetcher } from "@remix-run/react";
+import { useFetcher } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faTrash, faRotateLeft } from "@fortawesome/free-solid-svg-icons";
 

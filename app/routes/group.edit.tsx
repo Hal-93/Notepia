@@ -1,5 +1,4 @@
-import { json } from "@remix-run/node";
-import type { ActionFunction } from "@remix-run/node";
+import type { ActionFunction } from "react-router";
 import { addUserToGroup, updateGroupName } from "~/models/group.server";
 
 export const action: ActionFunction = async ({ request }) => {
@@ -8,16 +7,16 @@ export const action: ActionFunction = async ({ request }) => {
   const groupId = formData.get("groupId") as string;
 
   if (!groupId) {
-    return json({ error: "groupId is required" }, { status: 400 });
+    return Response.json({ error: "groupId is required" }, { status: 400 });
   }
 
   if (intent === "rename") {
     const newName = formData.get("newName") as string;
     if (!newName) {
-      return json({ error: "グループ名が必要です" }, { status: 400 });
+      return Response.json({ error: "グループ名が必要です" }, { status: 400 });
     }
     await updateGroupName(groupId, newName);
-    return json({ success: true });
+    return Response.json({ success: true });
   }
 
   
@@ -28,7 +27,7 @@ export const action: ActionFunction = async ({ request }) => {
       await addUserToGroup(groupId, userId);
     }
 
-    return json({ success: true });
+    return Response.json({ success: true });
   }
 
   if (intent === "updateGroup") {
@@ -36,7 +35,7 @@ export const action: ActionFunction = async ({ request }) => {
     const userIds = JSON.parse(formData.get("userIds") as string) as string[];
   
     if (!newName) {
-      return json({ error: "グループ名が必要です" }, { status: 400 });
+      return Response.json({ error: "グループ名が必要です" }, { status: 400 });
     }
   
     await updateGroupName(groupId, newName);
@@ -45,8 +44,8 @@ export const action: ActionFunction = async ({ request }) => {
       await addUserToGroup(groupId, userId);
     }
   
-    return json({ success: true });
+    return Response.json({ success: true });
   }
 
-  return json({ error: "Invalid intent" }, { status: 400 });
+  return Response.json({ error: "Invalid intent" }, { status: 400 });
 };

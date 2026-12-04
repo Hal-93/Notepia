@@ -68,6 +68,10 @@ export default function DemoDetailModal({ memo, onClose, actorRole, currentUserI
     alert("デモ版ではこの機能は使用できません");
   };
 
+  const handleDeleteComment = () => {
+    alert("デモ版ではこの機能は使用できません");
+  };
+
   return (
     <div
       ref={overlayRef}
@@ -121,11 +125,11 @@ export default function DemoDetailModal({ memo, onClose, actorRole, currentUserI
                     key={c.id}
                     role="button"
                     tabIndex={isOwn ? 0 : undefined}
-                    onClick={isOwn ? () => handleDeleteComment(c.id) : undefined}
+                    onClick={isOwn ? () => handleDeleteComment() : undefined}
                     onKeyDown={isOwn ? (e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        handleDeleteComment(c.id);
+                        handleDeleteComment();
                       }
                     } : undefined}
                     className="px-3 pt-2 pb-6 text-black rounded-lg shadow inline-block mb-2 mr-2 relative max-w-max"

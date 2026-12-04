@@ -11,12 +11,25 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 type User = { uuid: string; username: string; avatar: string };
+type FollowingUser = {
+  uuid: string;
+  username: string;
+  avatar: string | null;
+  status: string;
+};
+type FriendRequestItem = {
+  id: string;
+  fromId: string;
+  uuid?: string;
+  username?: string;
+  avatar?: string | null;
+};
 
 type Props = {
   toId: string;
   follwingUser: User | null;
-  friendRequests: any[];
-  follwingUsers: any[];
+  friendRequests: FriendRequestItem[];
+  follwingUsers: FollowingUser[];
   isAdd: boolean;
   setToId: (v: string) => void;
   handleFriend: (uuid: string) => void;
@@ -102,18 +115,18 @@ export default function FriendSection({
             <h3 className="text-2xl text-center mt-6">フレンドリクエスト</h3>
             {friendRequests.map((user) => (
               <div
-                key={user.uuid}
+                key={user.uuid ?? user.id}
                 className="p-3 mt-3 flex items-center justify-between rounded-md bg-gray-800"
               >
                 <div className="flex items-center">
                   {user.avatar ? (
                     <img
                       src={user.avatar + "?h=128"}
-                      alt={user.username}
+                      alt={user.username ?? ""}
                       className="rounded-full h-12 w-12"
                     />
                   ) : (
-                    <Avatar size="3rem" name={user.uuid} variant="beam" />
+                    <Avatar size="3rem" name={user.uuid ?? user.id} variant="beam" />
                   )}
                   <div className="ml-4">
                     <div className="text-xl">{user.username}</div>

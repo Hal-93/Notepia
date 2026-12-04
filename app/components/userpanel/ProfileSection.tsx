@@ -11,7 +11,7 @@ type Props = {
   uname: string;
   isProfileChange: boolean;
   copied: boolean;
-  fileInputRef: React.RefObject<HTMLInputElement>;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
   setUname: (val: string) => void;
   handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleCopy: () => void;

@@ -50,7 +50,10 @@ export default function UserProfile({
     }
     const data = await response.json();
     setIdPending(
-      data.users.some((user) => user.uuid === uuid && user.status === "PENDING")
+      data.users.some(
+        (user: { uuid: string; status: string }) =>
+          user.uuid === uuid && user.status === "PENDING"
+      )
     );
   }
 

@@ -1,5 +1,4 @@
-import { json } from "@remix-run/node";
-import type { ActionFunction } from "@remix-run/node";
+import type { ActionFunction } from "react-router";
 import { getUserId } from "~/session.server";
 import { createGroup, getUserGroupCount } from "~/models/group.server";
 
@@ -21,5 +20,5 @@ export const action: ActionFunction = async ({ request }) => {
   
     const group = await createGroup(name, userId, userIds);
   
-    return json({ groupId: group.id });
+    return Response.json({ groupId: group.id });
   };

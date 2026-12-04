@@ -1,4 +1,4 @@
-import { ActionFunction, json } from "@remix-run/node";
+import type { ActionFunction } from "react-router";
 import { removeUserFromGroup } from "~/models/group.server";
 import { getUserId } from "~/session.server";
 
@@ -12,7 +12,7 @@ export const action: ActionFunction = async ({ request }) => {
   if (intent === "leaveGroup") {
     const groupId = formData.get("groupId") as string;
     await removeUserFromGroup(groupId, userId);
-    return json({ success: true });
+    return Response.json({ success: true });
   }
   return null;
 };

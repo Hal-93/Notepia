@@ -1,4 +1,4 @@
-import { json, type LoaderFunctionArgs } from "@remix-run/node";
+import type { LoaderFunctionArgs } from "react-router";
 import { searchUsersByUuid } from "~/models/user.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -6,5 +6,5 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const uuid = url.searchParams.get("uuid") || "";
 
   const users = await searchUsersByUuid(uuid);
-  return json({ users });
+  return Response.json({ users });
 };

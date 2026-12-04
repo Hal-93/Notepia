@@ -1,6 +1,5 @@
-import type { LoaderFunction } from "@remix-run/node";
-import { json } from "@remix-run/node";
-import { useLoaderData, Link } from "@remix-run/react";
+import type { LoaderFunction } from "react-router";
+import { data, useLoaderData, Link } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -39,6 +38,8 @@ const dummyGroupUsers: (User & { role: Role })[] = [
     email: "taro@example.com",
     theme: "light",
     bar: "",
+    tutorial: "false",
+    map: "high",
   },
   {
     id: "2",
@@ -51,6 +52,8 @@ const dummyGroupUsers: (User & { role: Role })[] = [
     email: "hanako@example.com",
     theme: "light",
     bar: "",
+    tutorial: "false",
+    map: "high",
   },
   {
     id: "3",
@@ -63,6 +66,8 @@ const dummyGroupUsers: (User & { role: Role })[] = [
     email: "jiro@example.com",
     theme: "light",
     bar: "",
+    tutorial: "false",
+    map: "high",
   },
   {
     id: "4",
@@ -75,6 +80,8 @@ const dummyGroupUsers: (User & { role: Role })[] = [
     email: "misa@example.com",
     theme: "light",
     bar: "",
+    tutorial: "false",
+    map: "high",
   },
   {
     id: "5",
@@ -87,13 +94,15 @@ const dummyGroupUsers: (User & { role: Role })[] = [
     email: "demo@example.com",
     theme: "light",
     bar: "",
+    tutorial: "false",
+    map: "high",
   },
 ];
 
 export const loader: LoaderFunction = () => {
   const token = process.env.MAPBOX_TOKEN;
   if (!token) throw new Response("MAPBOX_TOKEN 未設定", { status: 500 });
-  return json({ mapboxToken: token });
+  return data({ mapboxToken: token });
 };
 
 export default function DemoMapPage() {
@@ -293,8 +302,24 @@ useEffect(() => {
     mapRef.current?.flyTo({ center: [memo.longitude!, memo.latitude!], zoom: 16 });
     setIsDrawerOpen(false);
   };
-  const handleAddMemo = (memoData: any) => {
-    setMemos([...memos, memoData]);
+  const handleAddMemo = (memoData: {
+    id: string;
+    title: string;
+    place: string;
+    content: string;
+    color: string;
+    latitude: number;
+    longitude: number;
+  }) => {
+    const newMemo: Memo = {
+      ...memoData,
+      completed: false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      createdById: "demo",
+      groupId: null,
+    };
+    setMemos([...memos, newMemo]);
     setNewMemoPos(null);
   };
 

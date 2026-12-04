@@ -1,8 +1,8 @@
-import { ActionFunctionArgs, json, LoaderFunctionArgs } from "@remix-run/node";
+import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { getSubscriptionByUserId } from "~/models/subscription.server";
 import { getUserById, getUserByUuid } from "~/models/user.server";
 import { getUserId } from "~/session.server";
-import webPush from "web-push";
+import * as webPush from "web-push";
 import {
   acceptFriendRequestById,
   getAllFriendRequests,
@@ -28,7 +28,7 @@ export async function action({ request }: ActionFunctionArgs) {
   switch (actionType) {
     case "submitFriend": {
       if (toUser!.id === fromId) {
-        return json(
+        return Response.json(
           { error: "自分自身をフォローできないか、すでにフォローしています。" },
           { status: 400 }
         );

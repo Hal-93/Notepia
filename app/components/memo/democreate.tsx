@@ -49,12 +49,13 @@ type MemoCreateProps = {
   mapboxToken: string;
   onClose: () => void;
   onSubmit: (memoData: {
+    id: string;
     title: string;
     place: string;
     content: string;
     color: string;
-    lat: number;
-    lng: number;
+    latitude: number;
+    longitude: number;
   }) => void;
 };
 
